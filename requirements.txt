@@ -1,0 +1,19 @@
+# Backend
+django==5.1
+djangorestframework==3.15.2
+django-cors-headers==4.4.0
+SpiffWorkflow==3.0.1
+
+# UI
+streamlit==1.39.0
+plotly==5.24.1
+requests==2.32.3
+pandas==2.2.3
+
+# Data Pipelines
+pyspark==3.5.3
+delta-spark==3.2.1
+
+# Testing
+pytest==8.3.3
+pytest-django==4.9.0

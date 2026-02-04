@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Node
+node_modules/
+
+# Django
+*.sqlite3
+db.sqlite3
+local_settings.py
+staticfiles/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+*.secret
+
+# Generated medallion data artifacts
+pipelines/data/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
