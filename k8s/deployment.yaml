@@ -1,0 +1,103 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: compliance-backend
+  labels:
+    app: compliance-monitor
+    component: backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: compliance-monitor
+      component: backend
+  template:
+    metadata:
+      labels:
+        app: compliance-monitor
+        component: backend
+    spec:
+      containers:
+        - name: backend
+          image: compliance-monitor/backend:latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: DJANGO_DEBUG
+              value: "False"
+            - name: DJANGO_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: compliance-secrets
+                  key: django-secret-key
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          livenessProbe:
+            httpGet:
+              path: /api/dashboard/
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 30
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: compliance-ui
+  labels:
+    app: compliance-monitor
+    component: ui
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: compliance-monitor
+      component: ui
+  template:
+    metadata:
+      labels:
+        app: compliance-monitor
+        component: ui
+    spec:
+      containers:
+        - name: ui
+          image: compliance-monitor/ui:latest
+          ports:
+            - containerPort: 8501
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: compliance-backend-svc
+spec:
+  selector:
+    app: compliance-monitor
+    component: backend
+  ports:
+    - port: 8000
+      targetPort: 8000
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: compliance-ui-svc
+spec:
+  selector:
+    app: compliance-monitor
+    component: ui
+  ports:
+    - port: 8501
+      targetPort: 8501
+  type: LoadBalancer
