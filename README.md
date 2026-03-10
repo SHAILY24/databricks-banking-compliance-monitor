@@ -1,7 +1,7 @@
 # Banking Transaction Compliance Monitor
 
-A full-stack Databricks-centric application for banking transaction monitoring,
-risk scoring, and regulatory compliance — built with Medallion Architecture.
+A full-stack Databricks app that monitors banking transactions and scores them
+for compliance risk. The data layer uses a Medallion (Bronze/Silver/Gold) setup.
 
 > Generic technical demo. Uses synthetic, randomly generated transaction data.
 > No real customers, institutions, or production systems are involved.
@@ -90,4 +90,4 @@ databricks_banking_app/
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
